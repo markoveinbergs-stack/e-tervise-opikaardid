@@ -122,7 +122,7 @@
     $('progress-ring').setAttribute('aria-label', `${percentage}% mõistetest märgitud selgeks`);
     const base = basePool();
     const selected = pool();
-    $('selection-count').textContent = `${selected.length} mõistet` + (state.mistakeIds ? ' · viimase katse eksimused' : '');
+    $('selection-count').textContent = `${selected.length} ${selected.length === 1 ? 'mõiste' : 'mõistet'}` + (state.mistakeIds ? ' · viimase katse eksimused' : '');
     $('scope-stats').textContent = `${base.filter(card => status(card) === 'known').length} selge · ${base.filter(card => status(card) === 'review').length} kordamiseks`;
   }
   function render() {
@@ -249,14 +249,15 @@
     $('quiz-active').hidden = !quiz || quiz.finished;
     $('quiz-result').hidden = !quiz || !quiz.finished;
     $('start-quiz').disabled = !pool().length;
-    $('quiz-length-label').textContent = Math.min(10, pool().length) + ' küsimust';
+    const length = Math.min(10, pool().length);
+    $('quiz-length-label').textContent = `${length} ${length === 1 ? 'küsimus' : 'küsimust'}`;
     if (!quiz) return;
     if (quiz.finished) { renderResults(); return; }
     const question = quiz.questions[quiz.index];
     const answered = question.selected !== null;
     const score = quiz.questions.filter(q => q.selected === q.card.id).length;
     $('quiz-position').textContent = `Küsimus ${quiz.index + 1} / ${quiz.questions.length}`;
-    $('quiz-score').textContent = `${score} õiget vastust`;
+    $('quiz-score').textContent = `${score} ${score === 1 ? 'õige vastus' : 'õiget vastust'}`;
     $('quiz-progress').max = quiz.questions.length;
     $('quiz-progress').value = quiz.index + (answered ? 1 : 0);
     $('quiz-question').textContent = question.card.definition;
@@ -318,7 +319,7 @@
     const score = quiz.questions.length - mistakes.length;
     $('result-score').textContent = `${score} / ${quiz.questions.length}`;
     $('result-title').textContent = mistakes.length ? 'Hea koht järgmise sammu jaoks.' : 'Kõik vastused õigesti!';
-    $('result-description').textContent = mistakes.length ? `${mistakes.length} mõistet vajab veel harjutamist. Need on nüüd ka kordamise valikus.` : 'Proovi järgmist peatükki või uut küsimuste komplekti.';
+    $('result-description').textContent = mistakes.length ? `${mistakes.length} ${mistakes.length === 1 ? 'mõiste vajab veel harjutamist. See on' : 'mõistet vajab veel harjutamist. Need on'} nüüd ka kordamise valikus.` : 'Proovi järgmist peatükki või uut küsimuste komplekti.';
     $('review-mistakes').hidden = !mistakes.length;
     $('restart-quiz').disabled = !pool().length;
     $('mistakes-list').replaceChildren();

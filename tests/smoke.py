@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     expect(page.locator('#card-answer')).to_have_text(chapter_one['term'])
     page.locator('#mark-review').click()
     page.locator('#status-filter').select_option('review')
-    expect(page.locator('#selection-count')).to_have_text('1 mõistet')
+    expect(page.locator('#selection-count')).to_have_text('1 mõiste')
     page.locator('#flashcard').click()
     page.locator('#mark-known').click()
     expect(page.locator('#cards-empty')).to_be_visible()
@@ -93,7 +93,7 @@ with sync_playwright() as pw:
     text = Path(path).read_text(encoding='utf-8-sig')
     assert 'Tulemus: 3/4' in text
     page.locator('#review-mistakes').click()
-    expect(page.locator('#selection-count')).to_contain_text('1 mõistet · viimase katse eksimused')
+    expect(page.locator('#selection-count')).to_contain_text('1 mõiste · viimase katse eksimused')
     expect(page.locator('#card-question')).to_have_text(question_cards[0]['definition'])
     page.locator('#flashcard').click()
     page.locator('#mark-known').click()

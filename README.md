@@ -2,6 +2,8 @@
 
 Õppimist toetav veebirakendus: **661 pööratavat kaarti**, 16 teemat ja enesekontroll. Liides ja õppematerjal on eesti keeles.
 
+**[Ava õpikaardid ja enesekontroll](https://markoveinbergs-stack.github.io/e-tervise-opikaardid/)**
+
 ## Õpiülesanne
 
 **Eesmärk:** oskad e-tervise mõisteid oma sõnadega selgitada ning tunned selgituse põhjal mõiste ära.
