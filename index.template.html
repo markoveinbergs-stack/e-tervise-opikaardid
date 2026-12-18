@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E-tervise mõisted: 661 pööratavat õpikaarti, peatükkide valik ja enesekontroll.">
+  <meta name="theme-color" content="#17685d">
+  <title>E-tervise õpikaardid</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Liigu õpiülesande juurde</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="E-tervise õpikaartide avaleht">
+      <span class="brand-icon" aria-hidden="true">e<span>+</span></span>
+      <span>E-tervis <span class="brand-divider">/</span> <strong>Õpikaardid</strong></span>
+    </a>
+    <div class="top-actions">
+      <span class="save-note" id="save-note"><span class="status-dot"></span> Õpiseis salvestub siin</span>
+      <button class="icon-button" id="help-open" aria-label="Ava õppimise juhend" title="Õppimise juhend">?</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">E-TERVISE AABITSA ÕPITUBA</p>
+        <h1 id="page-title">Üks mõiste korraga.</h1>
+        <p class="intro-text">Meenuta, pööra ja kontrolli. Väikesed sammud suurema arusaamiseni.</p>
+      </div>
+      <div class="total-progress" aria-label="Õppimise edenemine">
+        <div class="progress-ring" id="progress-ring"><span id="progress-percent">0<span>%</span></span></div>
+        <div><strong id="known-summary">0 / 661 selge</strong><span>Sinu edenemine, sinu tempo.</span></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Teemade valik">
+        <div class="sidebar-heading"><h2>Teemad</h2><span>16</span></div>
+        <nav id="chapter-list" aria-label="Aabitsa peatükid"></nav>
+        <div class="sidebar-footer"><span class="tiny-label">ÕPPEMATERJAL</span><a href="https://www.lib.ttu.ee/e-tervis/" target="_blank" rel="noopener">Ava e-tervise aabits <span aria-hidden="true">↗</span></a><p>Oma sõnadega lühiselgitused, viited algallikale.</p></div>
+      </aside>
+
+      <section class="workspace" id="workspace" tabindex="-1" aria-label="Õpiülesanne">
+        <div class="workspace-top">
+          <div><p class="tiny-label" id="scope-label">KOGU AABITS</p><h2 id="scope-title">Kõik mõisted</h2></div>
+          <button class="text-button" id="copy-link" title="Kopeeri selle teema ja vaate link">Kopeeri teema link <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="mobile-chapter"><label for="chapter-select">Peatükk</label><select id="chapter-select"></select></div>
+        <div class="tabs" role="tablist" aria-label="Õppimisviis">
+          <button role="tab" id="tab-cards" data-mode="cards" aria-selected="true" aria-controls="view-cards">Õpikaardid</button>
+          <button role="tab" id="tab-quiz" data-mode="quiz" aria-selected="false" aria-controls="view-quiz" tabindex="-1">Enesekontroll</button>
+          <button role="tab" id="tab-list" data-mode="list" aria-selected="false" aria-controls="view-list" tabindex="-1">Kõik mõisted</button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sr-only">Otsi mõistet või selgitust</span><input id="search" type="search" placeholder="Otsi mõistet või selgitust…" autocomplete="off"></label>
+          <label class="status-filter"><span class="sr-only">Filtreeri õpiseisu järgi</span><select id="status-filter"><option value="all">Kõik kaardid</option><option value="new">Õppimata</option><option value="review">Kordamiseks</option><option value="known">Selged</option></select></label>
+        </div>
+        <div class="selection-summary"><span id="selection-count">661 mõistet</span><span id="scope-stats">0 selge · 0 kordamiseks</span></div>
+
+        <section id="view-cards" role="tabpanel" aria-labelledby="tab-cards">
+          <div class="card-options"><label for="direction" class="sr-only">Kaardi õppimissuund</label><select id="direction"><option value="term">Mõiste → selgitus</option><option value="definition">Selgitus → mõiste</option></select><button class="text-button" id="shuffle">Sega kaardid <span aria-hidden="true">⇄</span></button></div>
+          <div id="card-stage">
+            <button class="flashcard" id="flashcard" aria-expanded="false" aria-controls="card-answer">
+              <span class="card-top"><span class="chapter-tag" id="card-chapter">Sissejuhatus</span><span class="card-status" id="card-status">Õppimata</span></span>
+              <span class="card-center"><span class="tiny-label" id="card-side">MÕISTE</span><span class="card-question" id="card-question"></span><span class="card-answer" id="card-answer" hidden></span></span>
+              <span class="flip-hint" id="flip-hint"><span aria-hidden="true">↻</span> Näita selgitust <kbd>tühik</kbd></span>
+            </button>
+            <div class="card-source"><span id="supplemental-note"></span><a id="card-source" href="https://www.lib.ttu.ee/e-tervis/" target="_blank" rel="noopener">Vaata allikast ↗</a></div>
+            <div class="assessment"><button id="mark-review" class="review-button" disabled><span aria-hidden="true">↻</span> Harjutan veel <kbd>1</kbd></button><button id="mark-known" class="primary-button" disabled><span aria-hidden="true">✓</span> Selge <kbd>2</kbd></button></div>
+            <div class="card-navigation"><button id="previous" class="icon-button" aria-label="Eelmine kaart">←</button><span><strong id="card-position">1</strong><span id="card-total"> / 661</span></span><button id="next" class="icon-button" aria-label="Järgmine kaart">→</button></div>
+            <p class="quiet card-guidance">Ütle vastus enne kaardi pööramist. Märgi ausalt, mis vajab veel harjutamist.</p>
+          </div>
+          <div class="empty-state" id="cards-empty" hidden><span aria-hidden="true">✓</span><h3 id="empty-title">Selles valikus pole kaarte</h3><p id="empty-description">Muuda otsingut või filtrit.</p><button class="secondary-button" id="clear-filters">Näita kõiki selle teema kaarte</button></div>
+        </section>
+
+        <section id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+          <div class="quiz-start" id="quiz-start"><div class="quiz-icon" aria-hidden="true">?</div><p class="eyebrow">PANE ENNAST PROOVILE</p><h3>Kas tunned mõiste ära?</h3><p>Loe selgitust ja vali õige mõiste. Küsimused tulevad sinu valitud teemast ja filtrist.</p><div class="quiz-facts"><span id="quiz-length-label">10 küsimust</span><span>4 vastusevarianti</span><span>Vahetu tagasiside</span></div><button id="start-quiz" class="primary-button">Alusta enesekontrolli →</button><p class="quiet">Eesmärk: kõik vastused õigesti. Katsete arv on piiramatu.</p></div>
+          <div id="quiz-active" hidden><div class="quiz-meta"><span id="quiz-position"></span><span id="quiz-score"></span></div><progress id="quiz-progress" value="0" max="10" aria-label="Enesekontrolli edenemine"></progress><div class="quiz-question-box"><p class="tiny-label">MILLISE MÕISTE SELGITUS SEE ON?</p><h3 id="quiz-question"></h3></div><div class="quiz-answers" id="quiz-answers"></div><div class="quiz-feedback" id="quiz-feedback" role="status" hidden></div><button class="primary-button quiz-next" id="quiz-next" disabled>Järgmine küsimus →</button></div>
+          <div id="quiz-result" class="quiz-result" hidden><p class="eyebrow">ENESEKONTROLL TEHTUD</p><div class="result-score" id="result-score"></div><h3 id="result-title"></h3><p id="result-description"></p><div class="result-actions"><button class="primary-button" id="restart-quiz">Proovi uuesti</button><button class="secondary-button" id="review-mistakes">Harjuta eksitud mõisteid</button><button class="text-button" id="download-result">Laadi tulemus alla ↓</button></div><div id="mistakes-list"></div></div>
+        </section>
+
+        <section id="view-list" role="tabpanel" aria-labelledby="tab-list" hidden><div class="dictionary" id="dictionary"></div><button class="secondary-button load-more" id="load-more">Näita veel</button><p class="quiet" id="dictionary-count"></p></section>
+
+        <details class="learning-note"><summary>Kuidas selle õpiülesandega õppida?</summary><ol><li>Vali peatükk ja meenuta kaardil küsitut oma sõnadega.</li><li>Pööra kaart ning võrdle vastust selgitusega.</li><li>Märgi „Selge“ või „Harjutan veel“. Korda vajadusel raskemaid kaarte.</li><li>Tee enesekontroll. Eksitud mõisted lisatakse kordamise valikusse.</li></ol><p>Õpiseis säilib selles brauseris. Enesekontroll on õppimise abivahend; ametlikku hinnet siin ei panda.</p><button class="text-button danger" id="reset-progress">Tühjenda minu õpiseis</button></details>
+      </section>
+    </div>
+    <footer class="site-footer"><span>661 mõistet. Sinu tempo.</span><span>Aluseks <a href="https://www.lib.ttu.ee/e-tervis/" target="_blank" rel="noopener">„E-tervise aabits“</a>, toim Peeter Ross, 2026.</span></footer>
+  </main>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  <dialog id="help-dialog"><button class="icon-button dialog-close" id="help-close" aria-label="Sulge juhend">×</button><p class="eyebrow">ÕPI OMA TEMPOS</p><h2>Meenutamine teeb vahe.</h2><p>Ära pööra kaarti kohe. Proovi esmalt ise mõistet selgitada või selgituse põhjal mõistet nimetada.</p><p>Pärast vastuse vaatamist otsusta, kas mõiste on selge või vajab veel harjutamist. Enesekontrollis saad oma teadmisi proovile panna.</p><h3>Klaviatuuriga</h3><dl class="shortcut-list"><dt>Tühik või Enter</dt><dd>Pööra kaart</dd><dt>← ja →</dt><dd>Eelmine ja järgmine kaart</dd><dt>1 ja 2</dt><dd>Pärast pööramist: harjutan / selge</dd><dt>1–4</dt><dd>Enesekontrolli vastuse valimine</dd></dl><p class="quiet">Kaardid sisaldavad lühiselgitusi. Üksikasju ja konteksti kontrolli algallikast. † märgib mõistekogule lisatud täpsustust.</p></dialog>
+  <dialog id="reset-dialog"><h2>Tühjendan õpiseisu?</h2><p>Selgete ja kordamist vajavate kaartide märked kustutatakse sellest brauserist.</p><div class="result-actions"><button class="secondary-button" id="reset-cancel">Jäta alles</button><button class="primary-button" id="reset-confirm">Tühjenda õpiseis</button></div></dialog>
+  <script id="cards-data" type="application/json">__CARDS_DATA__</script>
+</body>
+</html>
